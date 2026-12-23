@@ -19,6 +19,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
 OUT = os.path.join(ROOT, sys.argv[2] if len(sys.argv) > 2 else 'dist')
 SITE = 'https://jurisconsultants.in'
+# Optional 3rd argument: the domain that actually serves the files (e.g. https://jurislpoindia.vercel.app).
+# Link previews (WhatsApp, Teams, LinkedIn) load og:image from it. Leave it out for the live jurisconsultants.in build.
+IMG_BASE = sys.argv[3].rstrip('/') if len(sys.argv) > 3 else SITE
 PORT = 8765
 CHROME = next((p for p in [
     r'C:\Program Files\Google\Chrome\Application\chrome.exe',
@@ -31,7 +34,7 @@ addEventListener('load',function(){setTimeout(function(){
   var q=function(s){var e=document.querySelector(s);return e?(e.getAttribute('content')||e.getAttribute('href')||''):'';};
   var ld=document.getElementById('ld-dyn');
   var t=document.createElement('textarea');t.id='__pr';
-  t.textContent=JSON.stringify({html:(window.__v&&window.__v.html)||'',title:document.title,desc:q('meta[name="description"]'),
+  t.textContent=JSON.stringify({html:(window.__v&&window.__v.html)||'',title:document.title,desc:q('meta[name="description"]'),kw:q('meta[name="keywords"]'),
     canonical:q('link[rel="canonical"]'),ld:ld?ld.textContent:'',path:location.pathname});
   document.body.appendChild(t);
 },600);});
@@ -134,6 +137,8 @@ def page(d, noindex=False):
     s = re.sub(r'<title>.*?</title>', '<title>' + html.escape(d['title'], quote=False) + '</title>', s, count=1, flags=re.S)
     s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + attr(d['desc']), s, count=1)
     s = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + attr(d['canonical']), s, count=1)
+    s = re.sub(r'(<meta name="keywords" content=")[^"]*', lambda m: m.group(1) + attr(d.get('kw', '')), s, count=1)
+    s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")' + re.escape(SITE), lambda m: m.group(1) + IMG_BASE, s)
     s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + attr(d['title']), s, count=1)
     s = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + attr(d['desc']), s, count=1)
     s = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + attr(d['canonical']), s, count=1)

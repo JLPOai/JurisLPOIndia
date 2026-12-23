@@ -931,7 +931,7 @@ V.sub = function(slug){
     '<div class="steps" data-steps><span class="fillbar"></span>'+s.steps.map(function(st,i){return '<div class="step"><span class="dot">'+(i+1)+'</span><h4>'+st[0]+'</h4><p style="color:#C2B3B0;max-width:44ch;margin:0">'+st[1]+'</p></div>';}).join('')+'</div></div></section>'+
   '<section class="section"><div class="container">'+expertBox(s.expert,'Expert on this service')+'</div></section>'+
   '<section class="section" style="padding-top:0">'+faqBlock(s.faq,s.slug)+'</section>'+
-  '<section class="section" style="background:var(--ivory)"><div class="container"><span class="eyebrow" data-reveal>Related searches</span><div class="laws" data-reveal style="margin:20px 0 60px">'+s.also.map(function(a){return '<span>'+a.replace(/\b([a-z])/g,function(m){return m.toUpperCase();})+'</span>';}).join('')+'</div>'+
+  '<section class="section" style="background:var(--ivory)"><div class="container">'+
     '<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:40px;flex-wrap:wrap;gap:20px"><h2 class="split" data-split>'+split('Often needed <em>together</em>')+'</h2><a class="link" href="#/services">All services '+ARROW+'</a></div><div class="grid-3 rel-sm">'+rel.map(function(r){return svcCard(r);}).join('')+'</div></div></section>'+
   '<div style="background:var(--ivory);padding-top:1px">'+cta()+'</div>';
 };
@@ -1347,11 +1347,12 @@ var META = {
   privacy:['Privacy Policy | Juris Consultants','How Juris Consultants Private Limited collects, uses, stores and protects personal data shared through this website, enquiries and client engagements.','privacy-policy/'],
   refund:['Cancellation & Refund Policy | Juris Consultants','Cancellation and refund terms for consultations and professional engagements with Juris Consultants Private Limited, New Delhi.','cancellation-policy/']
 };
-function setMeta(title,desc,path){
+var META_KW={"home": "corporate law firm in New Delhi, company law, GST, income tax, trademark registration, M&A lawyers India, legal services for US companies in India", "about": "about Juris Consultants, corporate lawyers New Delhi, company secretaries, chartered accountants, law firm India", "practice-areas": "practice areas, corporate law, taxation, IPR, litigation, insolvency, M&A, India business setup", "svclist": "legal services India, GST registration, income tax filing, TDS filing, trademark registration, company registration, start-up legal services", "team": "Juris Consultants team, corporate lawyers, company secretaries, chartered accountants, New Delhi", "insights": "GST guides, company compliance, income tax, FEMA, cross-border tax, India business setup", "contact": "contact Juris Consultants, law firm New Delhi, Pune, Singapore, Houston, New York, Dublin", "glossary": "legal glossary, tax glossary, FEMA, NCLT, ROC, GST, TDS, ESOP, DTAA", "india-entry": "India market entry, foreign company India, FDI India, subsidiary setup India, US company India", "reviews": "Juris Consultants reviews, client testimonials, law firm reviews New Delhi", "faq": "company registration FAQ, ROC filing, GST, income tax, trademark, FDI, insolvency India", "privacy": "privacy policy, Juris Consultants", "refund": "cancellation policy, refund policy, Juris Consultants"};
+function setMeta(title,desc,path,kw){
   var url='https://jurisconsultants.in/'+path;
   document.title=title;
   function up(a,k,v){var e=document.querySelector('meta['+a+'="'+k+'"]');if(!e){e=document.createElement('meta');e.setAttribute(a,k);document.head.appendChild(e);}e.setAttribute('content',v);}
-  up('name','description',desc);
+  up('name','description',desc); up('name','keywords',kw||'');
   var c=document.querySelector('link[rel="canonical"]'); if(c) c.setAttribute('href',url);
   up('property','og:title',title); up('property','og:description',desc); up('property','og:url',url);
   up('name','twitter:title',title); up('name','twitter:description',desc);
@@ -1366,17 +1367,17 @@ function view(){
   setSchema(null);
   var r=parse(), s=r.seg[0]||'home', html, nav=s, label='';
   if(s==='privacy-policy')s='privacy'; else if(s==='cancellation-policy')s='refund'; else if(s==='about-us')s='about'; else if(s==='contact-us')s='contact';
-  if(s==='home'){html=V.home();setMeta.apply(null,META.home);label='Home';}
+  if(s==='home'){html=V.home();setMeta.apply(null,META.home.concat([META_KW.home]));label='Home';}
   else if((s==='services'||s==='practice-areas')&&r.seg[1]&&!(s==='practice-areas'?fromPub('pa',r.seg[1]):fromPub('sv',r.seg[1]))&&svcBy(r.seg[1])){navTo(hrefOf(r.seg[1]),1);return null;}
   else if(s==='services'&&r.seg[1]&&fromPub('pa',r.seg[1])&&!fromPub('sv',r.seg[1])){navTo(hrefOf(fromPub('pa',r.seg[1])),1);return null;}
-  else if(s==='practice-areas'&&!r.seg[1]){html=V.services();setMeta.apply(null,META['practice-areas']);label='Practice Areas';nav='services';}
-  else if(s==='services'&&!r.seg[1]){html=V.svclist();setMeta.apply(null,META.svclist);label='Services';nav='svcs';}
+  else if(s==='practice-areas'&&!r.seg[1]){html=V.services();setMeta.apply(null,META['practice-areas'].concat([META_KW['practice-areas']]));label='Practice Areas';nav='services';}
+  else if(s==='services'&&!r.seg[1]){html=V.svclist();setMeta.apply(null,META.svclist.concat([META_KW.svclist]));label='Services';nav='svcs';}
   else if((s==='practice-areas'&&fromPub('pa',r.seg[1]))||(s==='services'&&fromPub('sv',r.seg[1]))){var key=fromPub(s==='practice-areas'?'pa':'sv',r.seg[1]);var sv=area(key), sb=sv?null:sub(key);nav=sv?'services':'svcs';r.seg[1]=key;
     html=sv?V.service(r.seg[1]):V.sub(r.seg[1]);
-    if(sv){setMeta(sv.mt,sv.md,pathOf(sv.slug));label=sv.title;}
-    else if(sb){setMeta(sb.mt.indexOf('Juris')>-1?sb.mt:sb.mt+' | Juris Consultants',sb.md,pathOf(sb.slug));label=sb.title;}}
+    if(sv){setMeta(sv.mt,sv.md,pathOf(sv.slug),[sv.kw,sv.title.replace(/&amp;/g,'&')+' India'].concat(sv.also||[]).filter(Boolean).join(', '));label=sv.title;}
+    else if(sb){setMeta(sb.mt.indexOf('Juris')>-1?sb.mt:sb.mt+' | Juris Consultants',sb.md,pathOf(sb.slug),[sb.kw].concat(sb.also||[]).filter(Boolean).join(', '));label=sb.title;}}
   else if(s==='disclaimer'){showDisc();return null;}
-  else if(META[s]&&(V[s]||s==='privacy'||s==='refund')){html=s==='contact'?V.contact(r.q):(s==='privacy'||s==='refund')?V.policy(s):V[s]();setMeta.apply(null,META[s]);if(!document.getElementById('ld-dyn')){var nm={about:'About',contact:'Contact',team:'Team',insights:'Insights',privacy:'Privacy Policy',refund:'Cancellation & Refund Policy'}[s];if(nm){var ld=[bcLD([['Home',SITE+'/'],[nm,SITE+'/'+META[s][2]]])];if(s==='team')ld.push({'@type':'ItemList','name':'Juris Consultants team','itemListElement':TEAM.map(function(t,i){var ph=PROFILE[t[0]]&&PROFILE[t[0]][3];return {'@type':'ListItem','position':i+1,'item':{'@type':'Person','name':t[0],'jobTitle':t[1],'worksFor':{'@id':SITE+'/#organization'},'image':ph?SITE+'/'+ph:undefined}};})});setSchema(ld);}}label=META[s][0].split('|')[0].trim();}
+  else if(META[s]&&(V[s]||s==='privacy'||s==='refund')){html=s==='contact'?V.contact(r.q):(s==='privacy'||s==='refund')?V.policy(s):V[s]();setMeta.apply(null,META[s].concat([META_KW[s]]));if(!document.getElementById('ld-dyn')){var nm={about:'About',contact:'Contact',team:'Team',insights:'Insights',privacy:'Privacy Policy',refund:'Cancellation & Refund Policy'}[s];if(nm){var ld=[bcLD([['Home',SITE+'/'],[nm,SITE+'/'+META[s][2]]])];if(s==='team')ld.push({'@type':'ItemList','name':'Juris Consultants team','itemListElement':TEAM.map(function(t,i){var ph=PROFILE[t[0]]&&PROFILE[t[0]][3];return {'@type':'ListItem','position':i+1,'item':{'@type':'Person','name':t[0],'jobTitle':t[1],'worksFor':{'@id':SITE+'/#organization'},'image':ph?SITE+'/'+ph:undefined}};})});setSchema(ld);}}label=META[s][0].split('|')[0].trim();}
   else {html=V.notfound();setMeta('Page not found | Juris Consultants','Page not found.','');label='Not found';}
   return {html:html,nav:nav,label:label};
 }
@@ -1947,6 +1948,5 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 render();
 setTimeout(function(){document.getElementById('loader').classList.add('done');
   var agreed=false; try{agreed=sessionStorage.getItem('jc-agree')==='1';}catch(e){}
-  if(!agreed) setTimeout(showDisc,900);
 },reduce?0:350);
 })();
