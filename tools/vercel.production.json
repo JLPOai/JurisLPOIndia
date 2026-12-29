@@ -5,122 +5,112 @@
   "redirects": [
     {
       "source": "/practice-areas/corporate-transaction-advisory/",
-      "destination": "/practice-areas/corporate-transactions/",
+      "destination": "/services/corporate-transactions/",
       "permanent": true
     },
     {
       "source": "/services/corporate-transaction-advisory/",
-      "destination": "/practice-areas/corporate-transactions/",
+      "destination": "/services/corporate-transactions/",
       "permanent": true
     },
     {
       "source": "/practice-areas/company-law-secretarial-compliances/",
-      "destination": "/practice-areas/company-law-compliance/",
+      "destination": "/services/company-law-compliance/",
       "permanent": true
     },
     {
       "source": "/services/company-law-secretarial-compliances/",
-      "destination": "/practice-areas/company-law-compliance/",
+      "destination": "/services/company-law-compliance/",
       "permanent": true
     },
     {
       "source": "/practice-areas/litigation-dispute-resolution/",
-      "destination": "/practice-areas/litigation/",
+      "destination": "/services/litigation/",
       "permanent": true
     },
     {
       "source": "/services/litigation-dispute-resolution/",
-      "destination": "/practice-areas/litigation/",
-      "permanent": true
-    },
-    {
-      "source": "/services/mergers-acquisitions/",
-      "destination": "/practice-areas/mergers-acquisitions/",
+      "destination": "/services/litigation/",
       "permanent": true
     },
     {
       "source": "/practice-areas/contracts-drafting-negotiation/",
-      "destination": "/practice-areas/contract-drafting/",
+      "destination": "/services/contract-drafting/",
       "permanent": true
     },
     {
       "source": "/services/contracts-drafting-negotiation/",
-      "destination": "/practice-areas/contract-drafting/",
+      "destination": "/services/contract-drafting/",
       "permanent": true
     },
     {
       "source": "/practice-areas/taxation-compliance-advisory/",
-      "destination": "/practice-areas/taxation/",
+      "destination": "/services/taxation/",
       "permanent": true
     },
     {
       "source": "/services/taxation-compliance-advisory/",
-      "destination": "/practice-areas/taxation/",
+      "destination": "/services/taxation/",
       "permanent": true
     },
     {
       "source": "/practice-areas/accounting-auditing-assurance/",
-      "destination": "/practice-areas/audit-assurance/",
+      "destination": "/services/audit-assurance/",
       "permanent": true
     },
     {
       "source": "/services/accounting-auditing-assurance/",
-      "destination": "/practice-areas/audit-assurance/",
+      "destination": "/services/audit-assurance/",
       "permanent": true
     },
     {
       "source": "/practice-areas/ipr-startup-advisory/",
-      "destination": "/practice-areas/ipr-startup/",
+      "destination": "/services/ipr-startup/",
       "permanent": true
     },
     {
       "source": "/services/ipr-startup-advisory/",
-      "destination": "/practice-areas/ipr-startup/",
+      "destination": "/services/ipr-startup/",
       "permanent": true
     },
     {
       "source": "/practice-areas/insolvency-resolution-services/",
-      "destination": "/practice-areas/insolvency-ibc/",
+      "destination": "/services/insolvency-ibc/",
       "permanent": true
     },
     {
       "source": "/services/insolvency-resolution-services/",
-      "destination": "/practice-areas/insolvency-ibc/",
-      "permanent": true
-    },
-    {
-      "source": "/services/global-business-setup/",
-      "destination": "/practice-areas/global-business-setup/",
+      "destination": "/services/insolvency-ibc/",
       "permanent": true
     },
     {
       "source": "/practice-areas/risk-assurance-due-diligence/",
-      "destination": "/practice-areas/due-diligence/",
+      "destination": "/services/due-diligence/",
       "permanent": true
     },
     {
       "source": "/services/risk-assurance-due-diligence/",
-      "destination": "/practice-areas/due-diligence/",
+      "destination": "/services/due-diligence/",
       "permanent": true
     },
     {
       "source": "/practice-areas/india-entry-services-business-setup/",
-      "destination": "/practice-areas/india-business-setup/",
+      "destination": "/services/india-business-setup/",
       "permanent": true
     },
     {
       "source": "/services/india-entry-services-business-setup/",
-      "destination": "/practice-areas/india-business-setup/",
+      "destination": "/services/india-business-setup/",
       "permanent": true
     },
     {
       "source": "/practice-areas/nbfc-fintech-advisory-services/",
-      "destination": "/practice-areas/nbfc-fintech/",
+      "destination": "/services/nbfc-fintech/",
       "permanent": true
     },
     {
       "source": "/services/nbfc-fintech-advisory-services/",
-      "destination": "/practice-areas/nbfc-fintech/",
+      "destination": "/services/nbfc-fintech/",
       "permanent": true
     },
     {
@@ -169,61 +159,6 @@
       "permanent": true
     },
     {
-      "source": "/services/corporate-transactions/",
-      "destination": "/practice-areas/corporate-transactions/",
-      "permanent": true
-    },
-    {
-      "source": "/services/company-law-compliance/",
-      "destination": "/practice-areas/company-law-compliance/",
-      "permanent": true
-    },
-    {
-      "source": "/services/litigation/",
-      "destination": "/practice-areas/litigation/",
-      "permanent": true
-    },
-    {
-      "source": "/services/contract-drafting/",
-      "destination": "/practice-areas/contract-drafting/",
-      "permanent": true
-    },
-    {
-      "source": "/services/taxation/",
-      "destination": "/practice-areas/taxation/",
-      "permanent": true
-    },
-    {
-      "source": "/services/audit-assurance/",
-      "destination": "/practice-areas/audit-assurance/",
-      "permanent": true
-    },
-    {
-      "source": "/services/ipr-startup/",
-      "destination": "/practice-areas/ipr-startup/",
-      "permanent": true
-    },
-    {
-      "source": "/services/insolvency-ibc/",
-      "destination": "/practice-areas/insolvency-ibc/",
-      "permanent": true
-    },
-    {
-      "source": "/services/due-diligence/",
-      "destination": "/practice-areas/due-diligence/",
-      "permanent": true
-    },
-    {
-      "source": "/services/india-business-setup/",
-      "destination": "/practice-areas/india-business-setup/",
-      "permanent": true
-    },
-    {
-      "source": "/services/nbfc-fintech/",
-      "destination": "/practice-areas/nbfc-fintech/",
-      "permanent": true
-    },
-    {
       "source": "/about-us/",
       "destination": "/about/",
       "permanent": true
@@ -246,6 +181,16 @@
     {
       "source": "/resources/glossary/",
       "destination": "/glossary/",
+      "permanent": true
+    },
+    {
+      "source": "/practice-areas/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/practice-areas/:slug/",
+      "destination": "/services/:slug/",
       "permanent": true
     }
   ],
