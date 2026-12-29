@@ -1,6 +1,18 @@
 {
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/practice-areas/",
+      "destination": "/services/",
+      "permanent": false
+    },
+    {
+      "source": "/practice-areas/:slug/",
+      "destination": "/services/:slug/",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
