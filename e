@@ -1,0 +1,57 @@
+[33mcommit 313851aa13dffd4cdd725e6973d31c1db67afe73[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdev[m[33m, [m[1;31morigin/dev[m[33m)[m
+Author: JLPOai <siddharth@jurislpo.com>
+Date:   Thu Dec 24 03:51:06 2026 +0530
+
+    5 fix
+
+M	dist/404.html
+M	dist/about/index.html
+R099	dist/assets/build/fe4c03e709.js	dist/assets/build/64e1b11e31.js
+R099	dist/assets/build/6d8784043c.css	dist/assets/build/936979b4d8.css
+M	dist/cancellation-policy/index.html
+M	dist/contact/index.html
+M	dist/faq/index.html
+M	dist/glossary/index.html
+M	dist/index.html
+M	dist/india-entry/index.html
+M	dist/insights/index.html
+M	dist/practice-areas/audit-assurance/index.html
+M	dist/practice-areas/company-law-compliance/index.html
+M	dist/practice-areas/contract-drafting/index.html
+M	dist/practice-areas/corporate-transactions/index.html
+M	dist/practice-areas/due-diligence/index.html
+M	dist/practice-areas/global-business-setup/index.html
+M	dist/practice-areas/index.html
+M	dist/practice-areas/india-business-setup/index.html
+M	dist/practice-areas/insolvency-ibc/index.html
+M	dist/practice-areas/ipr-startup/index.html
+M	dist/practice-areas/litigation/index.html
+M	dist/practice-areas/mergers-acquisitions/index.html
+M	dist/practice-areas/nbfc-fintech/index.html
+M	dist/practice-areas/taxation/index.html
+M	dist/privacy-policy/index.html
+M	dist/reviews/index.html
+M	dist/services/company-registration/index.html
+M	dist/services/copyright-registration/index.html
+M	dist/services/corporate-tax/index.html
+M	dist/services/design-registration/index.html
+M	dist/services/founders-agreement/index.html
+M	dist/services/gst-registration/index.html
+M	dist/services/income-tax-filing/index.html
+M	dist/services/index.html
+M	dist/services/international-tax/index.html
+M	dist/services/ip-protection/index.html
+M	dist/services/patent-filing/index.html
+M	dist/services/startup-compliance/index.html
+M	dist/services/startup-funding/index.html
+M	dist/services/startup-legal-documents/index.html
+M	dist/services/tax-advisory/index.html
+M	dist/services/tax-litigation/index.html
+M	dist/services/tax-planning/index.html
+M	dist/services/tds-filing/index.html
+M	dist/services/trademark-registration/index.html
+M	dist/team/index.html
+M	index-2.html
+M	index-3.html
+M	index.html
+M	tools/build.py
